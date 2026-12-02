@@ -1,4 +1,16 @@
-# AWS VPC Network Architecture Project
+# AWS VPC Network Architecture: Public and Private Subnets
+
+A custom AWS VPC (`10.0.0.0/16`) built by hand. It has a public subnet for internet-facing resources and a private subnet with no route to the internet, for data. The README covers the routing logic, the security group rules and how I proved connectivity from an EC2 instance.
+
+![VPC diagram](vpc-diagram.png)
+
+| Piece | Setting |
+|---|---|
+| VPC | `10.0.0.0/16` |
+| Public subnet | `10.0.10.0/24`, route `0.0.0.0/0` → Internet Gateway |
+| Private subnet | `10.0.20.0/24`, local routes only |
+| Security group | SSH (22) and ICMP inbound |
+| Test | `t2.micro` in the public subnet, pinged from my machine |
 
 ## 1. VPC Architecture Design
 
@@ -20,6 +32,8 @@ To implement the **Principle of Least Privilege**, I segmented the network into 
 ---
 
 ## 2. Routing Logic
+
+![Route tables](route-tables.png)
 
 The routing layer acts as the "GPS" of the architecture through custom Route Tables.
 
@@ -44,6 +58,8 @@ A stateful Security Group was configured for the EC2 test instance with the foll
 ---
 
 ## 4. Verification – Connectivity Testing
+
+![Ping test from my machine to the EC2 instance](Proof%20of%20Life.png)
 
 To validate the architecture:
 
